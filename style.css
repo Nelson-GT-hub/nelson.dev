@@ -1,0 +1,934 @@
+:root{
+  --bg: #0f1721;
+  --surface: #0b1220;
+  --text: #e6eef8;
+  --muted: #11202b;
+  --accent: #7c3aed;
+  --accent-2: #06b6d4;
+  --glass: rgba(255,255,255,0.04);
+  --radius: 12px;
+  --max-w: 1100px;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --gap: 1rem;
+}
+
+[data-theme="light"]{
+  --bg: #f7fbff;
+  --surface: #ffffff;
+  --text: #0f1721;
+  --muted: #e6eef8;
+  --glass: rgba(2,6,23,0.04);
+}
+
+/* reset & base */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:linear-gradient(180deg,var(--bg),var(--surface));
+  color:var(--text);
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+  font-size:16px;
+}
+
+.container{
+  max-width:var(--max-w);
+  margin:0 auto;
+  padding:2rem;
+}
+
+/* header */
+.site-header{
+  position:sticky;
+  top:0;
+  backdrop-filter: blur(6px);
+  background:linear-gradient(180deg, rgba(0,0,0,0.18), transparent);
+  z-index:40;
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--gap);
+  position:relative;
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:.6rem;
+  color:var(--text);
+  text-decoration:none;
+  font-weight:700;
+}
+
+/* tamaño de mi logo */
+.brand-logo{
+  width:150px;
+  height:50px;
+  object-fit:contain;
+  border-radius:8px; 
+  display:block;
+}
+
+/* texto junto al logo */
+.brand-text{
+  font-size:clamp(.95rem,1.8vw,1.05rem);
+  line-height:1;
+  display:inline-block;
+}
+
+/* móvil: ocultar texto para ahorrar espacio */
+@media (max-width:480px){
+  .brand-logo{ width:32px; height:32px; }
+  .brand-text{ display:none; }
+}
+
+/* nav & actions */
+.nav{
+  display:flex;
+  gap:.5rem;
+  align-items:center;
+}
+.nav a{
+  margin:0 .5rem;
+  color:var(--text);
+  text-decoration:none;
+  opacity:0.95;
+  padding:.4rem .6rem;
+  border-radius:8px;
+  transition:background .12s, opacity .12s;
+}
+.nav a:hover{ background:var(--glass); opacity:1 }
+
+.actions{
+  display:flex;
+  gap:.5rem;
+  align-items:center;
+}
+
+/* botones */
+.btn{
+  padding:.6rem 1rem;
+  border-radius:8px;
+  border:0;
+  cursor:pointer;
+  text-decoration:none;
+  color:inherit;
+  background:transparent;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.btn.primary{
+  background:linear-gradient(90deg,var(--accent),var(--accent-2));
+  box-shadow:0 6px 18px rgba(124,58,237,0.12);
+  color:white;
+}
+.btn.ghost{
+  border:1px solid rgba(255,255,255,0.06);
+}
+
+/* hamburguesa */
+.menu-toggle{
+  display:none;
+  background:transparent;
+  border:0;
+  width:44px;
+  height:44px;
+  border-radius:8px;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+.menu-toggle .hamburger{
+  display:inline-block;
+  width:20px;
+  height:2px;
+  background:var(--text);
+  position:relative;
+}
+.menu-toggle .hamburger::before,
+.menu-toggle .hamburger::after{
+  content:'';
+  position:absolute;
+  left:0;
+  width:20px;
+  height:2px;
+  background:var(--text);
+}
+.menu-toggle .hamburger::before{top:-6px}
+.menu-toggle .hamburger::after{top:6px}
+
+/* hero */
+.hero{padding:3.5rem 0}
+.hero-inner{
+  display:grid;
+  grid-template-columns:1fr 360px;
+  gap:2rem;
+  align-items:center;
+}
+.hero h1{
+  font-size:2rem;
+  margin:0 0 .5rem;
+}
+.lead{opacity:0.88;margin-bottom:1rem}
+.hero-illustration{display:flex;justify-content:center;align-items:center}
+.hero-illustration svg{max-width:100%;height:auto;display:block}
+
+/* features / grid */
+.features .grid, .pricing .grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:1rem;
+  margin-top:1rem;
+}
+.card{
+  background:var(--surface);
+  padding:1.2rem;
+  border-radius:var(--radius);
+  box-shadow:0 6px 18px rgba(2,6,23,0.4);
+}
+.card h3{margin-top:0}
+
+/* form */
+.form-row{display:flex;gap:.75rem}
+input,textarea,select{
+  width:100%;
+  padding:.75rem;
+  border-radius:8px;
+  border:1px solid rgba(255,255,255,0.04);
+  background:var(--glass);
+  color:var(--text);
+  outline:none;
+  font-size:1rem;
+}
+input:focus,textarea:focus,select:focus{box-shadow:0 6px 18px rgba(7,89,133,0.06);border-color:var(--accent)}
+textarea{resize:vertical;min-height:120px}
+.form-actions{margin-top:.75rem}
+.form-status{margin-top:.5rem;font-size:.9rem;opacity:0.95}
+
+/* footer: más compacto y responsive */
+.site-footer{
+  padding:1.25rem 0;
+  text-align:center;
+  color:var(--muted);
+  opacity:0.9;
+  font-size:0.95rem;
+  background:transparent;
+}
+.site-footer .container{
+  max-width:var(--max-w);
+  margin:0 auto;
+  padding:0.25rem 1rem;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:.5rem;
+  flex-wrap:wrap;
+}
+
+/* Mejora: separación ordenada en el apartado de contacto */
+.contact{
+  display: grid;
+  gap: 1rem; /* separación entre "recuadros" / bloques dentro de contacto */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* organiza en columnas responsivas */
+  align-items: start;
+}
+
+/* Si usas tarjetas dentro de contacto */
+.contact .card{
+  padding: 1rem;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 6px 18px rgba(2,6,23,0.35);
+}
+
+/* Formularios dentro de contacto: separación uniforme entre campos */
+.contact .form{
+  display: flex;
+  flex-direction: column;
+  gap: .75rem;
+}
+
+/* fila de inputs: mantener alineación y separación */
+.contact .form-row{
+  display: flex;
+  gap: .75rem;
+  align-items: stretch;
+  margin: 0; /* eliminar márgenes dobles */
+}
+
+/* cada input/textarea/select dentro de contacto tiene separación consistente */
+.contact input,
+.contact textarea,
+.contact select{
+  margin: 0;
+  padding: .75rem;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.04);
+  background: var(--glass);
+  color: var(--text);
+  outline: none;
+  font-size: 1rem;
+}
+
+/* forzar que inputs en la misma fila compartan ancho */
+.contact .form-row > *{
+  flex: 1 1 0;
+}
+
+/* espaciado extra antes de las acciones */
+.contact .form-actions{
+  margin-top: .5rem;
+}
+
+/* mobile: apilar filas y mantener gaps */
+@media (max-width:880px){
+  .contact{
+    grid-template-columns: 1fr;
+  }
+  .contact .form-row{
+    flex-direction: column;
+  }
+}
+
+@media (max-width:1100px){
+  .container{padding:1.25rem}
+  .hero-inner{grid-template-columns:1fr 300px}
+}
+
+@media (max-width:880px){
+  .menu-toggle{display:flex}
+  .nav{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    right:0;
+    background:linear-gradient(180deg,var(--surface),rgba(0,0,0,0.02));
+    flex-direction:column;
+    padding:1rem;
+    gap:0.5rem;
+    box-shadow:0 10px 30px rgba(2,6,23,0.35);
+    border-bottom-left-radius:12px;
+    border-bottom-right-radius:12px;
+    z-index:30;
+  }
+  .nav.open{display:flex}
+  .nav a{margin:0;padding:.6rem;border-radius:8px}
+
+  .actions{display:none}
+  .site-header.menu-open .nav{display:flex}
+  .site-header.menu-open .actions{
+    display:flex;
+    flex-direction:column;
+    gap:.5rem;
+    padding:.75rem 1rem 1rem;
+    background:linear-gradient(180deg,var(--surface),rgba(0,0,0,0.02));
+    border-bottom-left-radius:12px;
+    border-bottom-right-radius:12px;
+    margin-top:-0.5rem;
+    z-index:30;
+  }
+  .site-header.menu-open .actions .btn{width:100%}
+
+  .hero-inner{grid-template-columns:1fr; text-align:center; gap:1.25rem}
+  .hero-illustration{order:-1}
+  .form-row{flex-direction:column}
+  .form-actions .btn{width:100%}
+}
+
+@media (max-width:480px){
+  body{font-size:15px}
+  .brand{font-size:1rem}
+  .hero h1{font-size:1.5rem}
+  .container{padding:.75rem}
+  .menu-toggle{width:40px;height:40px}
+  .menu-toggle .hamburger, .menu-toggle .hamburger::before, .menu-toggle .hamburger::after{width:18px}
+  .card{padding:1rem}
+  .form-actions .btn{padding:.75rem}
+  .nav a{font-size:.95rem}
+}
+
+
+
+/* pequeña animación al entrar */
+.info-card{transform:translateY(6px);opacity:0;transition:transform .45s ease,opacity .45s ease}
+.info-card.visible{transform:none;opacity:1}
+
+/* responsive: apilar en móvil */
+@media (max-width:880px){
+  .info-card{flex-direction:column;align-items:flex-start;padding:1rem}
+  .info-media{align-self:center}
+  .dev{font-size:1.25rem;text-align:left}
+  .dev-text{font-size:.98rem}
+}
+
+/* Asegurar visibilidad y contraste del título y del párrafo descriptivo */
+
+.dev {
+  text-align: center;
+  color: var(--text) !important;
+  font-weight: 100;
+  line-height: 3.12;
+  margin: 0 0 0.35rem;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+#info-title {
+  font-size: 1.6rem;
+  letter-spacing: -0.01em;
+}
+
+/* Barra responsiva que encierra los <li> dentro de .dev-features */
+/* Píldoras modernas y responsivas para .dev-features */
+
+.dev-features{
+  display:flex;
+  gap:.5rem;
+  padding:.35rem .5rem;
+  margin:.75rem 0 0;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, 0.01));
+  border: 1px solid rgba(255, 255, 255, 0);
+  border-radius: 999px;
+  box-shadow: 0 6px 18px rgba(2,6,23,0.08);
+  list-style: none;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scroll-snap-type: x mandatory;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* Cada li como píldora */
+.dev-features li{
+  flex: 0 0 auto;
+  scroll-snap-align: center;
+  padding: .45rem .8rem;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  color: var(--text);
+  font-size: .95rem;
+  opacity: .98;
+  border: 1px solid rgba(255,255,255,0.03);
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease, color .18s ease;
+  display:inline-flex;
+  align-items:center;
+  gap:.45rem;
+}
+
+/* Hover / focus: elevación y acento */
+.dev-features li:hover,
+.dev-features li:focus{
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(2,6,23,0.18);
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+  color: #fff;
+  outline: none;
+}
+
+/* foco visible para accesibilidad */
+.dev-features li:focus-visible{
+  box-shadow: 0 0 0 4px rgba(124,58,237,0.14), 0 12px 30px rgba(2,6,23,0.18);
+}
+
+/* Desktop: centrar y permitir wrap (no scroll) */
+@media (min-width:880px){
+  .dev-features{
+    justify-content:center;
+    max-width: 720px;
+    margin-left:auto;
+    margin-right:auto;
+    overflow: visible;
+    flex-wrap:wrap;
+  }
+  .dev-features li{
+    flex: 0 1 auto;
+  }
+}
+
+/* Mobile tweaks */
+@media (max-width:480px){
+  .dev-features{ gap:.45rem; padding:.3rem .45rem; }
+  .dev-features li{ padding:.35rem .6rem; font-size:.92rem; }
+}
+
+
+.dev-text {
+  text-align: center;
+  color: var(--text) !important;
+  opacity: 1 !important;
+  margin: 0 0 0.6rem;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Si la tarjeta está oculta por la animación, asegurar que el contenido sea legible */
+.info-card {
+  transform: translateY(6px);
+  opacity: 1; 
+}
+
+/* pequeño ajuste responsive para que el título no desborde en móviles */
+@media (max-width:480px){
+  #info-title { font-size: 1.25rem; }
+  .dev-text { font-size: 0.98rem; }
+}
+
+/* Recuadro ordenado y responsive para el párrafo .dev-text */
+.info-box{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.04);
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(2,6,23,0.25);
+  margin-top: 0.75rem;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.info-box {
+  margin: 0;
+  color: var(--text);
+  opacity: 0.95;
+  line-height: 1.5;
+  font-size: 1rem;
+}
+
+/* Ajustes responsive */
+@media (max-width:880px){
+  .info-box{
+    padding: .85rem;
+    font-size: .98rem;
+  }
+}
+@media (max-width:480px){
+  .info-box{
+    padding: .7rem;
+  }
+  .info-box {
+    font-size: .95rem;
+  }
+}
+
+/* Recuadros informativos rectangulares (info-tiles) */
+.info-tiles{
+  display: flex;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+  align-items: stretch;
+}
+
+.tile{
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border: 1px solid rgba(255,255,255,0.04);
+  padding: 1rem;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(2,6,23,0.18);
+  transition: transform .18s ease, box-shadow .18s ease;
+  display:flex;
+  flex-direction:column;
+  gap:.5rem;
+  min-height: 120px;
+}
+
+.tile-title{
+  margin:0;
+  font-size: 1.05rem;
+  font-weight:700;
+  color: var(--text);
+}
+
+.tile-body .p{
+  color: #ffffff;
+  margin:0;
+  color: var(--muted);
+  opacity:0.95;
+  line-height:1.45;
+  flex:1 1 auto;
+  font-size: .95rem;
+}
+
+/* efecto hover / focus */
+.tile:hover,
+.tile:focus-within{
+  transform: translateY(-6px);
+  box-shadow: 0 12px 30px rgba(2,6,23,0.25);
+}
+
+/* Diagonal layout para los tiles (ajusta translate para inclinación/espaciado) */
+.info-tiles{ position:relative; align-items:start; }
+
+/* transición y preservación de la caja */
+.info-tiles .tile{
+  transition: transform .28s cubic-bezier(.2,.9,.2,1), box-shadow .18s ease;
+  transform-origin: left top;
+  will-change: transform;
+}
+
+/* Escalonado diagonal (ajusta los valores X / Y abajo para cambiar inclinación) */
+.info-tiles .tile:nth-child(1){ transform: translate(0px,   0px);  z-index:30; }
+.info-tiles .tile:nth-child(2){ transform: translate(18px,  12px); z-index:29; }
+.info-tiles .tile:nth-child(3){ transform: translate(36px,  24px); z-index:28; }
+.info-tiles .tile:nth-child(4){ transform: translate(54px,  36px); z-index:27; }
+.info-tiles .tile:nth-child(5){ transform: translate(72px,  48px); z-index:26; }
+.info-tiles .tile:nth-child(6){ transform: translate(90px,  60px); z-index:25; }
+
+/* efecto hover mantiene orden y eleva el tile */
+.info-tiles .tile:hover,
+.info-tiles .tile:focus-within{
+  transform: translateY(-6px) scale(1.02) !important;
+  box-shadow: 0 18px 40px rgba(2,6,23,0.28);
+  z-index:999;
+}
+
+/* Forzar apilado vertical responsivo de los tiles (info-tiles) */
+@media (max-width:880px){
+  .info-tiles{
+  
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    grid-template-columns: 1fr; /* compatibilidad con reglas previas */
+    align-items: stretch;
+    position: static; /* evita offsets por position:relative */
+  }
+
+  
+}
+
+/* Brillo dorado de mis Características h2 */
+#features > h2 {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  font-size: clamp(1.25rem, 2.6vw, 1.8rem);
+  line-height: 1.05;
+  /* texto dorado */
+  background: linear-gradient(90deg, #FFD86B 0%, #FFB84D 50%, #FFD86B 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  /* sombra para el brillo */
+  text-shadow:
+    0 1px 0 rgba(0,0,0,0.35),
+    0 6px 18px rgba(255,168,50,0.12),
+    0 0 18px rgba(255,200,80,0.08);
+}
+
+#features > h2::after{
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 10px;
+  background: radial-gradient(ellipse at center, rgba(255,200,90,0.12), rgba(255,170,50,0.06) 30%, transparent 60%);
+  filter: blur(8px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Efecto de brillo que se desplaza (sheen) */
+#features > h2::before{
+  content: "";
+  position: absolute;
+  top: -6%;
+  left: -40%;
+  width: 40%;
+  height: 112%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.7), transparent);
+  transform: skewX(-18deg);
+  mix-blend-mode: screen;
+  z-index: 2;
+  pointer-events: none;
+  animation: features-shine 0.5s linear infinite;
+  opacity: 0.85;
+}
+
+@keyframes features-shine{
+  0%   { left: -40%; }
+  60%  { left: 120%; }
+  100% { left: 120%; }
+}
+
+/* Ajustes móviles: tamaño y espaciado */
+@media (max-width:480px){
+  #features > h2{
+    font-size: 1.15rem;
+  }
+  #features > h2::after{ inset: -6px; filter: blur(6px); }
+  #features > h2::before{ height: 120%; }
+}
+
+/* Plan cards: flotación infinita y escarchas doradas (sparkles) */
+.plan.card{
+  position: relative;
+  overflow: visible;
+  z-index: 1;
+  box-shadow: 0 14px 30px rgba(2,6,23,0.18);
+  animation: plan-float 6s ease-in-out infinite;
+  transition: transform .18s ease, box-shadow .18s ease;
+  --gold: #ffd86b;
+}
+
+/* Pausar animaciones al hover/focus para destacar */
+.plan.card:hover,
+.plan.card:focus-within{
+  transform: translateY(-10px) scale(1.02);
+  box-shadow: 0 30px 60px rgba(2,6,23,0.25);
+  animation-play-state: paused;
+}
+
+/* contenedor de partículas */
+.plan.card .sparklers{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 0;
+}
+
+/* cada partícula */
+.plan.card .sparklers .spark{
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #fff 0%, var(--gold) 35%, rgba(255,216,107,0.15) 65%, transparent 70%);
+  box-shadow: 0 6px 12px rgba(255,180,60,0.12);
+  opacity: 0.95;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation-name: spark-up, spark-twinkle;
+  animation-timing-function: cubic-bezier(.2,.9,.2,1), ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  animation-fill-mode: both;
+}
+
+/* animaciones */
+@keyframes plan-float{
+  0%   { transform: translateY(0) rotate(0.01deg); }
+  25%  { transform: translateY(-6px) rotate(-0.2deg); }
+  50%  { transform: translateY(-12px) rotate(0.2deg); }
+  75%  { transform: translateY(-6px) rotate(-0.1deg); }
+  100% { transform: translateY(0) rotate(0.01deg); }
+}
+
+/* suben y desaparecen ligeramente */
+@keyframes spark-up{
+  0%   { transform: translateY(0) scale(0.8); opacity: 0; }
+  10%  { opacity: 1; }
+  60%  { transform: translateY(-36px) translateX(var(--sx,0px)) scale(var(--s,1)); opacity: 0.95; }
+  95%  { opacity: 0.25; }
+  100% { transform: translateY(-48px) translateX(var(--sx,0px)) scale(calc(var(--s,1) * 0.85)); opacity: 0; }
+}
+
+/* pequeño parpadeo / twinkle */
+@keyframes spark-twinkle{
+  0%   { filter: blur(0px); transform: scale(var(--s,1)); }
+  40%  { filter: blur(1px); transform: scale(calc(var(--s,1) * 1.25)); }
+  80%  { filter: blur(0px); transform: scale(var(--s,1)); }
+  100% { filter: blur(0px); }
+}
+
+/* pausar partículas cuando la tarjeta está en estado hovered/focused (clase .paused) */
+.plan.card.paused .sparklers .spark,
+.plan.card:hover .sparklers .spark,
+.plan.card:focus-within .sparklers .spark{
+  animation-play-state: paused;
+}
+
+/* variar tamaño y duración según clase generada por JS (small / mid / big) */
+.plan.card .sparklers .spark.small { width:4px; height:4px; }
+.plan.card .sparklers .spark.big   { width:9px; height:9px; }
+
+/* responsive: amortiguar intensidad en pantallas pequeñas */
+@media (max-width:480px){
+  .plan.card { animation-duration:5.2s; box-shadow: 0 10px 22px rgba(2,6,23,0.14); }
+  .plan.card .sparklers .spark{ display: block; transform-origin:center; }
+  .plan.card .sparklers .spark.big{ display:none } /* menos partículas grandes en móvil */
+}
+
+/* asegurar que las sparklers no oculten el contenido */
+.plan.card > * { position: relative; z-index: 2; }
+
+/* Aplicar mismo estilo dorado + sheen que #features > h2 a #contact > h2 */
+#contact > h2 {
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.05;
+  /* texto degradado dorado (igual que Características) */
+  background: linear-gradient(90deg, #3b2e09 0%, #FFB84D 50%, #221a06 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  overflow: visible;
+}
+
+/* halo posterior */
+#contact > h2::after{
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border-radius: 10px;
+  background: radial-gradient(ellipse at center, rgba(255,200,90,0.12), rgba(255,170,50,0.06) 30%, transparent 60%);
+  filter: blur(8px);
+  z-index: -1;
+  pointer-events: none;
+}
+
+
+
+/* contenedor absoluto para las escarchas (sparks) dentro del título */
+#contact > h2 .title-sparkles{
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 3;
+}
+
+/* .info-spacer: título + lista de iconos responsiva */
+.info-spacer{
+  display:flex;
+  flex-direction:column;
+  gap:.6rem;
+  margin-top:1rem;
+  align-items:flex-start;
+}
+
+/* título pequeño y consistente */
+.info-spacer h2{
+  margin:0;
+  font-size:1rem;
+  font-weight:700;
+  color:var(--text);
+  letter-spacing: .01em;
+}
+
+/* lista de iconos: ordenada, separada y responsiva */
+.icon-list{
+  display:flex;
+  gap:.6rem;
+  align-items:center;
+  padding:0;
+  margin:0;
+  list-style:none;
+  flex-wrap:wrap;
+}
+
+/* cada item como píldora/icon */
+.icon-item{ margin:0; }
+
+.icon-figure{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:.5rem;
+  padding:.4rem;
+  border-radius:10px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005));
+  border:1px solid rgba(255,255,255,0.03);
+  box-shadow:0 8px 18px rgba(2,6,23,0.06);
+  transition: transform .18s ease, box-shadow .18s ease, background .18s ease;
+}
+
+/* imagen tratada como icono (se comporta como SVG en tamaño) */
+.icon-figure img{
+  display:block;
+  width: clamp(24px, 6vw, 44px); /* pequeño en móvil, mayor en escritorio */
+  height: auto;
+  object-fit:contain;
+  filter: none; /* puedes aplicar filter para armonizar color */
+}
+
+/* hover / focus accesible */
+.icon-figure:hover,
+.icon-figure:focus-within{
+  transform: translateY(-6px);
+  box-shadow: 0 18px 40px rgba(2,6,23,0.12);
+}
+
+/* ocultar texto visual pero disponible para lectores */
+.visually-hidden{
+  position: absolute !important;
+  height: 1px; width: 1px;
+  overflow: hidden; clip: rect(1px,1px,1px,1px);
+  white-space: nowrap; border:0; padding:0; margin:-1px;
+}
+
+/* layout en móviles: centrar y espaciado vertical si se necesita */
+@media (max-width:480px){
+  .info-spacer{ align-items:center; }
+  .icon-list{ justify-content:center; gap:.5rem; }
+  .icon-figure{ padding:.35rem; border-radius:9px; }
+}
+
+/* Mucha escarcha dorada para #contactForm (infinitas y responsivas) */
+#contactForm{
+  position: relative; /* contenedor para partículas */
+  overflow: visible;
+  z-index: 1;
+}
+
+/* contenedor absoluto para partículas del formulario */
+#contactForm .form-sparkles{
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;        /* inician justo debajo del formulario */
+  height: 0;
+  pointer-events: none;
+  overflow: visible;
+  z-index: 0;
+}
+
+/* cada partícula (spark) */
+#contactForm .form-sparkles .spark{
+  position: absolute;
+  bottom: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 30%, #fff 0%, #ffd86b 36%, rgba(255,216,107,0.16) 66%, transparent 70%);
+  box-shadow: 0 8px 18px rgba(255,170,60,0.10);
+  opacity: 0;
+  transform-origin: center;
+  will-change: transform, opacity;
+  animation:
+    contact-spark-up var(--dur,3.2s) cubic-bezier(.2,.9,.2,1) forwards,
+    contact-spark-twinkle var(--tw,1.6s) ease-in-out infinite;
+}
+
+/* subida y desvanecimiento */
+@keyframes contact-spark-up{
+  0%   { transform: translateY(0) scale(.75); opacity: 0; }
+  6%   { opacity: 1; }
+  55%  { transform: translateY(-56px) translateX(var(--sx,0px)) scale(var(--s,1)); opacity: .95; }
+  90%  { opacity: .2; }
+  100% { transform: translateY(-96px) translateX(var(--sx,0px)) scale(calc(var(--s,1) * .85)); opacity: 0; }
+}
+@keyframes contact-spark-twinkle{
+  0%   { filter: blur(0); transform: scale(var(--s,1)); }
+  40%  { filter: blur(.8px); transform: scale(calc(var(--s,1) * 1.16)); }
+  80%  { filter: blur(0); transform: scale(var(--s,1)); }
+  100% { filter: blur(0); transform: scale(var(--s,1)); }
+}
+/* inputs y botones por encima de las partículas */
+#contactForm > * { position: relative; z-index: 2; }
+
+/* rendimiento: partículas más pequeñas en móviles */
+@media (max-width:480px){
+  #contactForm .form-sparkles .spark{
+    width:4px;
+    height:4px;
+    box-shadow: 0 6px 12px rgba(255,160,50,0.08);
+  }
+}
+
+
